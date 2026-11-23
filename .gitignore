@@ -1,0 +1,11 @@
+/node_modules/
+/dist/
+/.build.*/
+/platform/
+/upstream/
+*.dmg
+*.msi
+*.apk
+*.deb
+*.run
+*.llsp3
