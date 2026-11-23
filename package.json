@@ -1,8 +1,8 @@
 {
   "name": "spike-prime-linux",
-  "version": "3.6.1",
+  "version": "0.9.0",
   "private": true,
-  "main": "main.cjs",
+  "main": "src/main.cjs",
   "dependencies": {
     "adm-zip": "0.5.16",
     "mime-types": "3.0.2",

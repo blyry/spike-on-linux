@@ -7,7 +7,7 @@ Unofficial amd64 Linux host for the LEGO® Education SPIKE™ 3.6.1 desktop edit
 On an amd64 Debian or Ubuntu desktop, install the package and open **SPIKE on Linux** from the app menu.
 
 ```sh
-sudo apt install ./spike-prime-linux_3.6.1-2_amd64.deb
+sudo apt install ./spike-prime-linux_0.9_amd64.deb
 spike-prime
 ```
 
@@ -16,7 +16,8 @@ Choose **Download from LEGO** or **Choose DMG…** on first launch. The importer
 The portable `.run` includes the same app and runtime. Run it as your normal desktop user. It needs 7-Zip (the `7z` command), the standard desktop libraries listed in the Debian package, and working unprivileged user namespaces for Chromium's sandbox.
 
 ```sh
-./spike-prime-linux-3.6.1-2-amd64.run
+chmod +x spike-prime-linux-0.9-amd64.run
+./spike-prime-linux-0.9-amd64.run
 ```
 
 The host stores projects and preferences in the app's Electron user data directory. Choose **File → Open Project…** to import an `.llsp3`. The Debian package grants the active desktop user access to LEGO USB serial devices through udev. Reconnect a hub after installing the package so udev applies the rule.
@@ -25,10 +26,19 @@ The Linux host implements USB serial. Physical hub transfers and firmware update
 
 ## Build
 
+The Linux host and importer live in `src/`. The package builder, Debian files, and portable launcher live in `packaging/`.
+
 ```sh
-./build.sh /path/to/output
+./packaging/build.sh dist
+./packaging/verify.sh dist
 ```
 
 The builder requires Bash, curl, unzip, npm, and dpkg-deb with zstd support. It verifies the pinned Electron archive, stages the Linux implementation and locked dependencies, and writes the Debian package, portable executable, and checksums. Set `SPIKE_ELECTRON_ZIP` to reuse a locally downloaded Electron archive. Building the package takes no LEGO installer or extracted assets.
+
+## Releases
+
+[GitHub Releases](https://github.com/blyry/spike-on-linux/releases) provides the Debian package, portable executable, and `SHA256SUMS`. The **Build Linux packages** workflow can also be run manually from the Actions tab to get the same files as workflow artifacts. Pushing a tag that matches `packaging/VERSION` with a leading `v` builds, verifies, and publishes a release.
+
+The first release is `v0.9` and imports LEGO SPIKE 3.6.1. The tag names the Linux package and the README identifies the compatible LEGO editor.
 
 This project is independent of the LEGO Group. The editor, firmware, and lessons remain subject to the terms provided with LEGO's installer.
